@@ -17,7 +17,7 @@ function Header() {
           <img src="/Akinator.png" alt="Akinator" />
           <div className="brand-text">
             <span className="brand-title">AKINATOR</span>
-            <span className="brand-tagline">The Mind Reading Game</span>
+            <span className="brand-tagline">Your Imagination, Decoded</span>
           </div>
         </button>
 

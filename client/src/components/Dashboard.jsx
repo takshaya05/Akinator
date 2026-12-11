@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Check, RotateCcw, Sparkles, X } from "lucide-react";
+import {
+  Brain,
+  Check,
+  CircleHelp,
+  Lightbulb,
+  Orbit,
+  Puzzle,
+  RotateCcw,
+  Sparkles,
+  Stars,
+  WandSparkles,
+  X,
+} from "lucide-react";
 
 const API_URL = (
   import.meta.env.VITE_API_URL ||
@@ -32,13 +44,9 @@ function Dashboard() {
 
         if (!active) return;
 
-        // Supports both { characters: [...] } and direct array responses.
         const list = Array.isArray(data)
           ? data
-          : data?.characters ??
-            data?.data?.characters ??
-            data?.data ??
-            [];
+          : data?.characters ?? data?.data?.characters ?? data?.data ?? [];
 
         if (!Array.isArray(list)) {
           throw new Error(
@@ -229,10 +237,42 @@ function Dashboard() {
 
   return (
     <section className="dashboard section" id="dashboard">
+      <div className="dashboard-floating-icons" aria-hidden="true">
+        <span className="floating-symbol dashboard-symbol-one">
+          <Brain />
+        </span>
+        <span className="floating-symbol dashboard-symbol-two">
+          <Sparkles />
+        </span>
+        <span className="floating-symbol dashboard-symbol-three">
+          <CircleHelp />
+        </span>
+        <span className="floating-symbol dashboard-symbol-four">
+          <Lightbulb />
+        </span>
+        <span className="floating-symbol dashboard-symbol-five">
+          <Orbit />
+        </span>
+        <span className="floating-symbol dashboard-symbol-six">
+          <Puzzle />
+        </span>
+        <span className="floating-symbol dashboard-symbol-seven">
+          <Stars />
+        </span>
+        <span className="floating-symbol dashboard-symbol-eight">
+          <WandSparkles />
+        </span>
+      </div>
+
       <div className="section-container dashboard-container">
         <div className="section-heading dashboard-heading">
-          <span className="section-label">GAME DASHBOARD</span>
-          <h2>Ready to test Akinator?</h2>
+          <span className="section-label">
+            <Sparkles size={14} />
+            GAME DASHBOARD
+          </span>
+          <h2>
+            Ready to test <span>Akinator?</span>
+          </h2>
           <p>
             Think of a character, answer the questions, and test your mind.
           </p>
@@ -241,6 +281,11 @@ function Dashboard() {
         <div className="game-card">
           {state === "idle" && (
             <div className="game-screen start-screen">
+              <div className="game-screen-icon">
+                <Brain size={34} />
+              </div>
+
+              <span className="game-screen-label">LET THE MAGIC BEGIN</span>
               <h3>Think of someone...</h3>
               <p>
                 Choose a character and let Akinator try to guess it.
@@ -293,6 +338,11 @@ function Dashboard() {
 
           {state === "username" && (
             <div className="game-screen">
+              <div className="game-screen-icon">
+                <WandSparkles size={34} />
+              </div>
+
+              <span className="game-screen-label">PLAYER DETAILS</span>
               <h3>Enter your username</h3>
               <p>Enter your name before the game starts.</p>
 
@@ -326,6 +376,7 @@ function Dashboard() {
                   disabled={loading}
                 >
                   {loading ? "Connecting..." : "Continue"}
+                  {!loading && <Sparkles size={18} />}
                 </button>
               </form>
             </div>
@@ -341,14 +392,16 @@ function Dashboard() {
               <div className="question-progress-bar">
                 <div
                   style={{
-                    width: `${Math.min(
-                      ((current + 1) / 5) * 100,
-                      100
-                    )}%`,
+                    width: `${Math.min(((current + 1) / 5) * 100, 100)}%`,
                   }}
                 />
               </div>
 
+              <div className="game-screen-icon">
+                <CircleHelp size={34} />
+              </div>
+
+              <span className="game-screen-label">THINK CAREFULLY</span>
               <h3>{question.text || question.question}</h3>
 
               <p>
@@ -360,11 +413,8 @@ function Dashboard() {
               <div className="answer-buttons">
                 {directChoice ? (
                   question.options?.map((option) => {
-                    // Supports either string options or { value, label }.
                     const optionValue =
-                      typeof option === "string"
-                        ? option
-                        : option.value;
+                      typeof option === "string" ? option : option.value;
 
                     const optionLabel =
                       typeof option === "string"
@@ -420,6 +470,11 @@ function Dashboard() {
 
           {state === "guess" && (
             <div className="game-screen guess-screen">
+              <div className="game-screen-icon">
+                <Stars size={34} />
+              </div>
+
+              <span className="game-screen-label">THE BIG REVEAL</span>
               <h3>I think your character is</h3>
 
               <div className="guess-name">
@@ -438,9 +493,7 @@ function Dashboard() {
                 <span className="input-error">{error}</span>
               )}
 
-              <p>
-                {username}, did I guess correctly?
-              </p>
+              <p>{username}, did I guess correctly?</p>
 
               <div className="answer-buttons">
                 <button
@@ -470,6 +523,7 @@ function Dashboard() {
                     <Check size={40} />
                   </div>
 
+                  <span className="game-screen-label">MISSION COMPLETE</span>
                   <h3>Got it!</h3>
 
                   <p>
@@ -495,6 +549,7 @@ function Dashboard() {
                     <X size={40} />
                   </div>
 
+                  <span className="game-screen-label">A SURPRISE TWIST</span>
                   <h3>Oops! I couldn't guess.</h3>
 
                   <p>

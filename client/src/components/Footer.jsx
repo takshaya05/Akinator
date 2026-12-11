@@ -6,7 +6,7 @@ function Footer() {
       <div className="footer-container">
         <div className="footer-brand">
           <div className="footer-title">AKINATOR</div>
-          <div className="footer-tagline">The Mind Reading Game</div>
+          <div className="footer-tagline">Your Imagination, Decoded</div>
         </div>
 
         <div className="footer-copyright">
@@ -14,7 +14,6 @@ function Footer() {
         </div>
 
         <div className="footer-contact">
-          <span className="footer-contact-title">Contact Us</span>
           <a href="mailto:akinator@mail.com">
             <Mail size={14} /> akinator@mail.com
           </a>
