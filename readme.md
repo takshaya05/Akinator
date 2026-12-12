@@ -1,7 +1,7 @@
 # AKINATOR
 
 ## Tagline
-Your Imagination, Decoded
+Your Imagination, Decoded !!
 
 ## Overview
 Akinator is an AI-powered guessing game that identifies a real or fictional character by asking a series of questions. Based on the user's answers, it intelligently narrows down the possibilities and makes its final guess.
