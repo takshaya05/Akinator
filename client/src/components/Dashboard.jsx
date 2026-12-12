@@ -16,7 +16,7 @@ import {
 
 const API_URL = (
   import.meta.env.VITE_API_URL ||
-  "https://akinator-backend.onrender.com/api"
+  "https://akinator-server.onrender.com/api"
 ).replace(/\/+$/, "");
 
 function Dashboard() {
